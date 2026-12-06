@@ -62,7 +62,8 @@ def validate(text: str) -> str:
     if len(text) > MAX_CHARS:
         raise SystemExit(f"entry is {len(text)} characters, over the {MAX_CHARS} cap")
     # One exact price, not a range: the line must carry exactly one
-    # dollar figure.
+    # dollar figure for the call itself and one for the broken level,
+    # so a stray extra number cannot slip through unnoticed.
     if text.count("$") != 2:
         raise SystemExit("entry must name the price once and the broken level once")
     return text
